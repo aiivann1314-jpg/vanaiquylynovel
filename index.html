@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eaf4ff">
+  <title>VANAIQUYLY.NOVEL — Thế giới truyện</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">V</span><span>VANAIQUYLY<span class="brand-light">.NOVEL</span><small>THẾ GIỚI TRUYỆN · NƠI MỌI CÂU CHUYỆN BẮT ĐẦU</small></span></a>
+  <nav class="desktop-nav">
+    <a href="#home">Trang chủ</a><a href="#explore">Khám phá</a><a href="#ranking">Xếp hạng</a><a href="#authors">Tác giả</a>
+  </nav>
+  <div class="account-area"><button id="loginBtn" class="btn btn-outline">Đăng nhập</button><button id="signupBtn" class="btn btn-primary">Tham gia</button><div id="userMenu" class="user-menu hidden"><button id="userName" class="user-pill"></button><div id="userDropdown" class="dropdown hidden"><button id="myLibraryBtn">Tủ sách của tôi</button><button id="writeBtn">Trung tâm sáng tác</button><button id="adminBtn" class="hidden">Quản trị website</button><button id="logoutBtn">Đăng xuất</button></div></div></div>
+</header>
+
+<main>
+<section id="home" class="hero wrap">
+  <div class="hero-copy"><span class="eyebrow">MỘT THẾ GIỚI · VÔ VÀN CÂU CHUYỆN</span><h1>Mở trang sách,<br><em>chạm đến</em> thế giới riêng.</h1><p>Đọc những câu chuyện bạn yêu. Chia sẻ thế giới do chính bạn viết nên.</p><div class="hero-actions"><a class="btn btn-primary" href="#explore">Khám phá truyện <span>→</span></a><button class="btn btn-soft" id="heroWriteBtn">Bắt đầu sáng tác</button></div><div class="hero-note"><span class="note-dot"></span> Không gian dành cho độc giả và tác giả</div></div>
+  <div class="hero-art"><div class="art-glow"></div><div class="book book-back"><span>THE ART OF STORIES</span></div><div class="book book-front"><div class="book-stars">✦　✧</div><div class="book-title">A WORLD<br>OF STORIES</div><div class="book-sub">VANAIQUYLY · NOVEL</div></div><div class="floating-tag">✧ Your story matters</div></div>
+</section>
+
+<section class="quick-stats wrap"><div><b id="statStories">—</b><span>Tác phẩm</span></div><div><b id="statAuthors">—</b><span>Tác giả</span></div><div><b id="statReaders">—</b><span>Độc giả</span></div><div><b>∞</b><span>Thế giới để khám phá</span></div></section>
+
+<section id="explore" class="section wrap">
+  <div class="section-heading"><div><span class="eyebrow">ĐỌC THEO SỞ THÍCH</span><h2>Khám phá truyện</h2><p>Tìm câu chuyện tiếp theo dành cho bạn.</p></div><div class="search-box"><span>⌕</span><input id="searchInput" placeholder="Tìm tên truyện, tác giả..."></div></div>
+  <div id="categoryBar" class="category-bar"><button class="chip active" data-category="Tất cả">Tất cả</button><button class="chip" data-category="Ngôn tình">Ngôn tình</button><button class="chip" data-category="Đam mỹ">Đam mỹ</button><button class="chip" data-category="Bách hợp">Bách hợp</button><button class="chip" data-category="Fantasy">Fantasy</button><button class="chip" data-category="Hiện đại">Hiện đại</button><button class="chip" data-category="Cổ đại">Cổ đại</button><button class="chip" data-category="Trinh thám">Trinh thám</button><button class="chip" data-category="Khác">Khác</button></div>
+  <div class="subheading"><h3>Truyện dành cho bạn</h3><span id="storyCount">0 tác phẩm</span></div>
+  <div id="storyGrid" class="story-grid"><div class="empty-state">Đang tải thư viện truyện...</div></div>
+</section>
+
+<section id="ranking" class="ranking-section"><div class="wrap"><div class="section-heading"><div><span class="eyebrow">NHỮNG CÂU CHUYỆN ĐƯỢC YÊU THÍCH</span><h2>Bảng xếp hạng</h2><p>Khám phá những tác phẩm đang được cộng đồng quan tâm.</p></div></div><div class="ranking-tabs"><button class="rank-tab active" data-rank="views">Lượt đọc</button><button class="rank-tab" data-rank="rating">Đánh giá cao</button><button class="rank-tab" data-rank="likes">Yêu thích</button></div><div id="rankingList" class="ranking-list"><div class="empty-state">Chưa có dữ liệu xếp hạng.</div></div></div></section>
+
+<section id="authors" class="author-cta wrap"><div><span class="eyebrow">DÀNH CHO NGƯỜI KỂ CHUYỆN</span><h2>Câu chuyện của bạn<br> xứng đáng được đọc.</h2><p>Tạo tác phẩm, đăng từng chương và kết nối với độc giả của VANAIQUYLY.NOVEL.</p></div><button class="btn btn-primary" id="authorCtaBtn">Trở thành tác giả <span>→</span></button></section>
+</main>
+
+<footer><div class="wrap footer-inner"><a class="brand footer-brand" href="#"><span class="brand-mark">V</span><span>VANAIQUYLY<span class="brand-light">.NOVEL</span><small>THẾ GIỚI TRUYỆN CỦA RIÊNG BẠN</small></span></a><span>© 2026 VANAIQUYLY.NOVEL · Made for stories.</span></div></footer>
+
+<div id="authModal" class="modal hidden"><div class="modal-card auth-card"><button class="close-modal" data-close="authModal">×</button><span class="eyebrow">CHÀO MỪNG ĐẾN VỚI</span><h2>VANAIQUYLY.NOVEL</h2><p id="authIntro">Đăng nhập để tiếp tục hành trình đọc truyện.</p><div class="form-stack"><label>Email<input id="authEmail" type="email" placeholder="email@example.com"></label><label>Mật khẩu<input id="authPassword" type="password" placeholder="Ít nhất 6 ký tự"></label><label id="displayNameWrap" class="hidden">Tên hiển thị<input id="displayName" placeholder="Tên bạn muốn mọi người nhìn thấy"></label><button id="authSubmit" class="btn btn-primary full">Đăng nhập</button><button id="switchAuth" class="text-button">Chưa có tài khoản? Đăng ký</button></div><p class="fineprint">Bằng việc tham gia, bạn đồng ý tuân thủ quy định cộng đồng của website.</p></div></div>
+
+<div id="storyModal" class="modal hidden"><div class="modal-card wide-card"><button class="close-modal" data-close="storyModal">×</button><div id="storyDetail"></div></div></div>
+<div id="writeModal" class="modal hidden"><div class="modal-card wide-card"><button class="close-modal" data-close="writeModal">×</button><span class="eyebrow">TRUNG TÂM SÁNG TÁC</span><h2>Đăng tác phẩm mới</h2><p class="muted">Tác phẩm sẽ được gửi để chủ website kiểm duyệt trước khi công khai.</p><form id="storyForm" class="form-grid"><label>Tên truyện *<input id="storyTitle" required maxlength="120"></label><label>Thể loại *<select id="storyCategory"><option>Ngôn tình</option><option>Đam mỹ</option><option>Bách hợp</option><option>Fantasy</option><option>Hiện đại</option><option>Cổ đại</option><option>Trinh thám</option><option>Khác</option></select></label><label class="span-2">Giới thiệu *<textarea id="storyDescription" required rows="4" maxlength="1500"></textarea></label><label>Link ảnh bìa (URL)<input id="storyCover" type="url" placeholder="https://..."></label><label>Tags, cách nhau bằng dấu phẩy<input id="storyTags" placeholder="ngọt sủng, hào môn..."></label><button class="btn btn-primary span-2" type="submit">Gửi truyện để duyệt</button></form></div></div>
+<div id="chapterModal" class="modal hidden"><div class="modal-card wide-card"><button class="close-modal" data-close="chapterModal">×</button><span class="eyebrow">TRUNG TÂM SÁNG TÁC</span><h2>Đăng chương mới</h2><form id="chapterForm" class="form-stack"><label>Chọn truyện<select id="chapterStorySelect"></select></label><label>Tên chương<input id="chapterTitle" required placeholder="Ví dụ: Chương 01 — Khởi đầu"></label><label>Nội dung<textarea id="chapterContent" rows="12" required></textarea></label><button class="btn btn-primary">Đăng chương</button></form></div></div>
+<div id="adminModal" class="modal hidden"><div class="modal-card wide-card"><button class="close-modal" data-close="adminModal">×</button><span class="eyebrow">OWNER CONTROL CENTER</span><h2>Quản trị VANAIQUYLY.NOVEL</h2><div class="admin-tabs"><button class="admin-tab active" data-admin-tab="pending">Truyện chờ duyệt</button><button class="admin-tab" data-admin-tab="all">Tất cả truyện</button><button class="admin-tab" data-admin-tab="users">Thành viên</button></div><div id="adminContent"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body></html>
