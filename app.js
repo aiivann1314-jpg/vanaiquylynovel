@@ -1,7 +1,7 @@
 // VANAIQUYLY.NOVEL — Supabase client
 // Điền URL và anon key của dự án Supabase trong hai dòng bên dưới.
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+const SUPABASE_URL = "https://szigcoohkpdmzyobcpge.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_h8O-K1Y39aJ0_TgYNGfPvA_44P-efnC";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("YOUR_") && !SUPABASE_ANON_KEY.includes("YOUR_");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 let currentUser = null, profile = null, stories = [], selectedCategory = "Tất cả", rankMode = "views", authMode = "login", activeStory = null, adminMode = "pending";
